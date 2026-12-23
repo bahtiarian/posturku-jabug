@@ -1,0 +1,170 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    font-family: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+    color: #23191B;
+    background-color: #FAF7F5;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-size: 16px;
+    line-height: 1.55;
+  }
+}
+
+@keyframes pulse-soft {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.65;
+  }
+}
+
+.animate-pulse-soft {
+  animation: pulse-soft 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Everyday stretching animations for MicroStretchModal */
+@keyframes stretch-arms-up {
+  0%, 100% {
+    transform: translateY(14px) scaleY(0.95);
+  }
+  45%, 65% {
+    transform: translateY(-10px) scaleY(1.03);
+  }
+}
+
+@keyframes stretch-torso-lift {
+  0%, 100% {
+    transform: translateY(2px);
+  }
+  45%, 65% {
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes stretch-arrow-up {
+  0%, 100% {
+    transform: translateY(4px);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@keyframes shoulder-roll-motion {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(-3px, -10px);
+  }
+  50% {
+    transform: translate(6px, -8px);
+  }
+  75% {
+    transform: translate(5px, 3px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes shoulder-roll-right {
+  0% {
+    transform: translate(0px, 0px);
+  }
+  25% {
+    transform: translate(3px, -10px);
+  }
+  50% {
+    transform: translate(-6px, -8px);
+  }
+  75% {
+    transform: translate(-5px, 3px);
+  }
+  100% {
+    transform: translate(0px, 0px);
+  }
+}
+
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+@keyframes neck-tilt-sides {
+  0%, 100% {
+    transform: rotate(0deg);
+  }
+  20%, 35% {
+    transform: rotate(20deg);
+  }
+  50% {
+    transform: rotate(0deg);
+  }
+  70%, 85% {
+    transform: rotate(-20deg);
+  }
+}
+
+.anim-arms-up {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: stretch-arms-up 3s ease-in-out infinite;
+}
+
+.anim-torso-lift {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: stretch-torso-lift 3s ease-in-out infinite;
+}
+
+.anim-arrow-up {
+  animation: stretch-arrow-up 2s ease-in-out infinite;
+}
+
+.anim-shoulder-left {
+  animation: shoulder-roll-motion 2.6s ease-in-out infinite;
+}
+
+.anim-shoulder-right {
+  animation: shoulder-roll-right 2.6s ease-in-out infinite;
+}
+
+.anim-spin-cw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-slow 4s linear infinite;
+}
+
+.anim-spin-ccw {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: spin-slow-reverse 4s linear infinite;
+}
+
+.anim-neck-tilt {
+  transform-box: fill-box;
+  transform-origin: 50% 88%;
+  animation: neck-tilt-sides 4.6s ease-in-out infinite;
+}
